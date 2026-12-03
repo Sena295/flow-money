@@ -1,0 +1,12 @@
+# Sobe para a Vercel só o código do site e da API.
+# NUNCA: .env, backups, extratos (Históricos), imports, backend Java, cloudflared, scripts do PC.
+/*
+!/api
+!/servidor
+!/frontend
+!/package.json
+!/package-lock.json
+!/vercel.json
+/frontend/node_modules
+/frontend/dist
+/frontend/.env*

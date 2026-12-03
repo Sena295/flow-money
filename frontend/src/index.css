@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  /* Template do Yuno (escuro): página, cartão, rebaixado, linhas */
+  --color-background: #0e0e10;
+  --color-surface: #1d1d21;
+  --color-surface-raised: #26262b;
+  --color-edge: #303136;
+
+  /* Acento prata (no lugar do vermelho antigo) */
+  --color-brand: #c9ced6;
+  --color-brand-soft: #2a2c31;
+
+  /* Destaque de dados (claro) */
+  --color-data: #f1f2f4;
+  --color-data-strong: #b8bcc3;
+
+  /* Estados do Yuno: ok verde, ruim vermelho, atenção âmbar */
+  --color-negative: #f26d6d;
+  --color-positive: #4bc98e;
+  --color-warn: #eeaa42;
+
+  /* Texto */
+  --color-fg: #f1f2f4;
+  --color-fg-muted: #858a92;
+  --color-dim: #54585f;
+
+  /* Tipografia do Yuno: DM Sans em títulos e números, Inter no texto */
+  --font-serif: "DM Sans Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "Inter Variable", system-ui, sans-serif;
+  --font-rounded: "DM Sans Variable", "Inter Variable", system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* iOS dá zoom ao focar campo com fonte menor que 16px: no toque, usa 16px. */
+@media (pointer: coarse) {
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fade + subida sutil — usado na troca de conta e entrada de widgets */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rótulo pequeno (o "cap" do Yuno): Inter seminegrito, discreto */
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+/* números sempre alinhados (tabular), como no Yuno */
+.font-mono, .font-rounded, .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* cartões do Yuno: raio 17 e sombra suave */
+.rounded-2xl { border-radius: 17px; }
+section.rounded-2xl, div.rounded-2xl.border { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32); }
+
+/* espaço do dock flutuante no fim de cada tela */
+.flux-shell main { padding-bottom: calc(6.75rem + env(safe-area-inset-bottom)); }
+
+/* vidro do dock e da folha "Mais" */
+.glass {
+  background: rgba(26, 26, 30, 0.86);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border: 1px solid rgba(236, 238, 242, 0.12);
+}
+@keyframes sheetUp { from { transform: translateY(24px); opacity: 0 } to { transform: none; opacity: 1 } }
+
+/* ---------- Mapa de calor (Leaflet no tema do Yuno) ---------- */
+.flux-map.leaflet-container { background: #0e0e10; font-family: var(--font-sans); }
+.flux-map .leaflet-control-zoom { border: 1px solid rgba(236, 238, 242, 0.12) !important; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48); }
+.flux-map .leaflet-control-zoom a { background: rgba(26, 26, 30, 0.9); color: #c9ced6; border-bottom-color: rgba(236, 238, 242, 0.1); width: 34px; height: 34px; line-height: 34px; }
+.flux-map .leaflet-control-zoom a:hover { background: #26262b; color: #f1f2f4; }
+.flux-map .leaflet-control-attribution { background: rgba(14, 14, 16, 0.6); color: #54585f; font-size: 9px; }
+.flux-map .leaflet-control-attribution a { color: #858a92; }
+.leaflet-tooltip.flux-tip { background: rgba(29, 29, 33, 0.96); color: #f1f2f4; border: 1px solid rgba(236, 238, 242, 0.12); border-radius: 14px; padding: 9px 11px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5); min-width: 170px; white-space: normal; }
+.leaflet-tooltip.flux-tip::before { border-top-color: rgba(29, 29, 33, 0.96); }
+.flux-tip .flux-tip-t { font-weight: 600; font-size: 12px; color: #b8bcc3; }
+.flux-tip .flux-tip-v { font-family: var(--font-rounded); font-weight: 800; font-size: 18px; font-variant-numeric: tabular-nums; }
+.flux-tip .flux-tip-s { font-size: 11px; color: #858a92; margin-bottom: 4px; }
+.flux-tip ul { margin: 4px 0 0; padding: 4px 0 0; list-style: none; border-top: 1px solid rgba(236, 238, 242, 0.09); }
+.flux-tip li { display: flex; justify-content: space-between; gap: 10px; font-size: 11px; color: #b8bcc3; padding: 1px 0; }
+.flux-tip li b { font-weight: 600; color: #f1f2f4; font-variant-numeric: tabular-nums; }

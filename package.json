@@ -1,0 +1,14 @@
+{
+  "name": "flux-api",
+  "private": true,
+  "description": "API do Flux (Money Flow) na Vercel: funções Node + Supabase. O site fica em frontend/.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "cd frontend && npm ci && npm run build",
+    "migrar-dados": "node supabase/migrar-dados.cjs"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.1.0",
+    "bcryptjs": "^3.0.2"
+  }
+}

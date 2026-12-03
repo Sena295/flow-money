@@ -1,0 +1,130 @@
+MONEY FLOW - COMANDOS DO TELEGRAM
+=================================
+
+Use os comandos abaixo no chat do bot. Depois de digitar, toque em Enviar.
+Os nomes de conta e categoria devem existir no sistema. Use /contas e /categorias
+para consultar os nomes disponíveis.
+
+1. AJUDA
+---------
+/start
+Mostra esta lista resumida no próprio chat.
+
+2. REGISTRAR UM GASTO
+---------------------
+Formato:
+/gasto CATEGORIA DESCRICAO VALOR
+
+Exemplo:
+/gasto Alimentacao Restaurante 50,75
+
+O bot mostra as contas disponíveis. Toque na conta correta para confirmar.
+
+Para registrar um gasto antigo, coloque a data no final:
+/gasto Alimentacao Restaurante 50,75 30/09/2026
+
+Também é possível informar a conta diretamente pelo nome:
+/gasto CONTA CATEGORIA DESCRICAO VALOR
+
+Exemplo:
+/gasto VR Restaurante 50,75
+
+Se a descrição tiver mais de uma palavra, mantenha tudo antes do valor:
+/gasto Nubank Alimentacao Mercado do mes 128,90
+
+3. REGISTRAR UMA ENTRADA
+------------------------
+Formato:
+/entrada CATEGORIA DESCRICAO VALOR
+
+Exemplo:
+/entrada Salario Pagamento 3500
+
+Com a conta no comando:
+/entrada Nubank Salario Pagamento outubro 3500
+
+Para registrar uma entrada antiga:
+/entrada Nubank Salario Pagamento 3500 30/09/2026
+
+4. LISTAR CONTAS
+----------------
+/contas
+
+Mostra o nome, o ID e o saldo de cada conta.
+
+5. ADICIONAR CONTA
+------------------
+Formato:
+/add NOME SALDO
+
+Exemplo:
+/add Nubank 750
+
+Alias aceitos:
+/add-conta Nubank 750
+/add_conta Nubank 750
+
+6. LISTAR CATEGORIAS
+--------------------
+/categorias
+
+Mostra todas as categorias cadastradas e seus IDs.
+
+7. ADICIONAR CATEGORIA
+----------------------
+Formato:
+/add-categoria NOME
+
+Exemplo:
+/add-categoria Academia
+
+Alias aceito:
+/add_categoria Academia
+
+8. LISTAR TRANSAÇÕES
+--------------------
+/transacoes
+
+Mostra as transações dos últimos 7 dias.
+
+9. REMOVER UMA CONTA COM CONFIRMAÇÃO
+------------------------------------
+Forma recomendada:
+/remover
+
+O bot mostra botões com as contas. Toque em uma conta e depois confirme em
+Sim ou Não.
+
+Também é possível informar o nome:
+/remover conta Nubank
+
+O bot pede confirmação antes de remover.
+
+10. REMOVER UMA TRANSAÇÃO
+-------------------------
+Forma recomendada, sem procurar ID:
+/remover transacao
+
+O bot mostra as transações em botões. Escolha uma e confirme em Sim ou Não.
+
+Forma alternativa, usando ID:
+/deletar-transacao ID
+
+Exemplo:
+/deletar-transacao 12
+
+Consulte o ID usando /transacoes.
+
+11. ALIASES ANTIGOS
+-------------------
+/deletar-transacao ID
+/deletar_transacao ID
+/deletar-conta NOME
+/deletar_conta NOME
+
+Observações:
+- Valores aceitam vírgula ou ponto: 50,75 ou 50.75.
+- Não coloque um número extra no final do comando.
+- Exemplo correto: /gasto VR Restaurante 50,75
+- Para escolher uma conta, use os botões que aparecem no chat.
+- Uma conta com transações não pode ser removida até que suas transações sejam removidas.
