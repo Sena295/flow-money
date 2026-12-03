@@ -1,0 +1,3 @@
+Base de municípios do IBGE com coordenadas.
+Fonte: github.com/kelvins/municipios-brasileiros (licença MIT), baixada em 27/11/2026.
+Formato: [nome, UF, latitude, longitude].

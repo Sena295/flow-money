@@ -1,0 +1,45 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials*.json
+cloudflared/
+.cloudflared/
+.vercel/
+.sena-nuvem/
+
+# Personal financial data (never commit)
+backups/
+imports/
+*.sql.bak
+*.dump
+**/extratos*/
+**/Historicos*/
+**/Históricos*/
+*.csv
+*.ofx
+*.pdf
+
+# Build output and dependencies
+node_modules/
+dist/
+build/
+target/
+.vite/
+__pycache__/
+*.log
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+*.iml
+*.url
+*.lnk
+.claude/
+CLAUDE.md
+.agents/
+skills-lock.json
