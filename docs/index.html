@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flow Money · Demo</title>
+<style>
+:root{--bg:#0b0b0c;--card:#17171a;--line:#2a2a2f;--txt:#f4f4f5;--mut:#8b8b94;--red:#f26b6b;--grn:#4fd1a1;--acc:#c9ccd4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.banner{background:#1d1d22;border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--mut);font-size:13px;margin-bottom:22px}
+.banner b{color:var(--txt)}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+h1{margin:4px 0 2px;font-size:34px}
+.sub{color:var(--mut);margin:0 0 22px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:360px 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:1.1fr 1fr 1fr}
+@media(max-width:900px){.g2,.g3{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.big{font-size:38px;font-weight:700;margin:6px 0 14px}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:#26262b;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;color:var(--acc);font-size:14px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:8px}
+.kpi .v{font-size:26px;font-weight:700;margin-top:8px}
+.neg{color:var(--red)}.pos{color:var(--grn)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{border:1px solid var(--line);border-radius:99px;padding:6px 14px;color:var(--mut);cursor:pointer;background:none;font:inherit;font-size:13px}
+.chip.on{color:var(--txt);border-color:#6b6b75;background:#222227}
+h3{margin:0 0 12px;font-size:16px}
+.tx{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tx:first-of-type{border-top:0}
+.tx small{display:block;color:var(--mut);font-size:12px}
+.cat{margin:10px 0}
+.cat .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px;color:var(--acc)}
+.cat .b{height:7px;border-radius:99px;background:#26262b;overflow:hidden}
+.cat .b i{display:block;height:100%;border-radius:99px}
+.chat{height:250px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.msg{max-width:88%;padding:9px 12px;border-radius:14px;font-size:14px}
+.me{align-self:flex-end;background:#2b2b31}.ai{align-self:flex-start;background:#1f2a26;border:1px solid #27403a}
+.sugg{display:flex;gap:8px;flex-wrap:wrap}
+svg text{fill:#8b8b94;font-size:11px}
+.foot{margin-top:28px;color:var(--mut);font-size:12px;text-align:center}
+a{color:#9ec5ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner"><b>Demo com dados fictícios.</b> Nenhum valor aqui é real e nada é enviado a lugar nenhum. O app de verdade lê seus lançamentos do Supabase. <a href="https://github.com/Sena295/flow-money">Ver código</a></div>
+
+  <div class="eyebrow">Flux</div>
+  <h1>Bom dia, Visitante</h1>
+  <p class="sub">Visão geral das movimentações (novembro de 2026).</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="eyebrow">Saldo acumulado</div>
+      <div class="big" id="total">R$ 0,00</div>
+      <div class="bar" id="bar"></div>
+      <div id="accts"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Fluxo no tempo</div>
+      <h3 style="font-size:22px;margin:4px 0 6px">Histórico de saldo</h3>
+      <div id="chart"></div>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-top:16px">
+    <div class="card kpi"><div class="eyebrow">Entrada</div><div class="v pos" id="k1"></div></div>
+    <div class="card kpi"><div class="eyebrow">Gasto</div><div class="v neg" id="k2"></div></div>
+    <div class="card kpi"><div class="eyebrow">Recorrente</div><div class="v" id="k3"></div></div>
+    <div class="card kpi"><div class="eyebrow">Saldo do período</div><div class="v" id="k4"></div></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h3>Últimos lançamentos</h3><div id="txs"></div></div>
+    <div class="card"><h3>Gastos por categoria</h3><div id="cats"></div></div>
+    <div class="card">
+      <h3>Assistente</h3>
+      <div class="chat" id="chat"><div class="msg ai">Oi! Pergunte sobre seus gastos. Nesta demo as respostas são pré-escritas.</div></div>
+      <div class="sugg" id="sugg"></div>
+    </div>
+  </div>
+  <div class="foot">Flow Money · demo estática · valores inventados</div>
+</div>
+
+<script>
+const BRL=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const accounts=[
+  {id:'cp',name:'Conta Principal',bal:4820.00,color:'#c9ccd4'},
+  {id:'cc',name:'Cartão',bal:-1285.40,color:'#8b8b94'},
+  {id:'rs',name:'Reserva',bal:12500.00,color:'#f26b6b'},
+];
+const tx=[
+  {d:'28/11',n:'Mercado Central',c:'Alimentação',a:'cc',v:-186.40},
+  {d:'27/11',n:'Assinatura streaming',c:'Lazer',a:'cc',v:-39.90},
+  {d:'26/11',n:'Salário',c:'Renda',a:'cp',v:5800.00},
+  {d:'25/11',n:'Combustível',c:'Transporte',a:'cc',v:-210.00},
+  {d:'23/11',n:'Aluguel',c:'Moradia',a:'cp',v:-1450.00},
+  {d:'22/11',n:'Restaurante',c:'Alimentação',a:'cc',v:-92.50},
+  {d:'20/11',n:'Freela (projeto web)',c:'Renda',a:'cp',v:1850.00},
+  {d:'18/11',n:'Academia',c:'Saúde',a:'cc',v:-119.90},
+  {d:'15/11',n:'Internet',c:'Moradia',a:'cp',v:-99.90},
+  {d:'12/11',n:'Livros técnicos',c:'Estudos',a:'cc',v:-164.00},
+];
+const cats=[['Moradia',1549.90,'#c9ccd4'],['Alimentação',1180.50,'#f26b6b'],['Transporte',640.00,'#8ab4ff'],['Lazer',402.40,'#b79cff'],['Saúde',189.90,'#4fd1a1'],['Estudos',159.10,'#f2c46b']];
+let filter='all';
+const series=[12506.4,10800,10500,10400,16600,16500,16450,16300,16250,16100,16000,15900,15800,15750,15500,15400,15350,16800,16600,16500,16034.6];
+function render(){
+  const list=accounts.filter(a=>filter==='all'||a.id===filter);
+  const total=list.reduce((s,a)=>s+a.bal,0);
+  document.getElementById('total').textContent=BRL(total);
+  const pos=list.filter(a=>a.bal>0),sum=pos.reduce((s,a)=>s+a.bal,0)||1;
+  document.getElementById('bar').innerHTML=pos.map(a=>`<i style="width:${a.bal/sum*100}%;background:${a.color}"></i>`).join('');
+  document.getElementById('accts').innerHTML=list.map(a=>`<div class="row"><span><span class="dot" style="background:${a.color}"></span>${a.name}</span><span class="${a.bal<0?'neg':''}">${BRL(a.bal)}</span></div>`).join('');
+  const t=tx.filter(x=>filter==='all'||x.a===filter);
+  document.getElementById('txs').innerHTML=t.map(x=>`<div class="tx"><div>${x.n}<small>${x.d} · ${x.c}</small></div><div class="${x.v<0?'neg':'pos'}">${BRL(x.v)}</div></div>`).join('')||'<small>Sem lançamentos.</small>';
+  const inc=t.filter(x=>x.v>0).reduce((s,x)=>s+x.v,0),out=-t.filter(x=>x.v<0).reduce((s,x)=>s+x.v,0);
+  const M=filter==='all'?{i:7650,o:4121.80}:{i:inc,o:out};k1.textContent=BRL(M.i);k2.textContent=BRL(M.o);k3.textContent=BRL(filter==='all'?1938.80:filter==='cp'?1549.90:388.90);k4.textContent=BRL(M.i-M.o);
+  document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.f===filter));
+}
+document.getElementById('chips').innerHTML=[['all','Todas'],...accounts.map(a=>[a.id,a.name])].map(([f,n])=>`<button class="chip" data-f="${f}">${n}</button>`).join('');
+document.getElementById('chips').onclick=e=>{if(e.target.dataset.f){filter=e.target.dataset.f;render()}};
+const mx=Math.max(...cats.map(c=>c[1]));
+document.getElementById('cats').innerHTML=cats.map(([n,v,c])=>`<div class="cat"><div class="t"><span>${n}</span><span>${BRL(v)}</span></div><div class="b"><i style="width:${v/mx*100}%;background:${c}"></i></div></div>`).join('');
+(function(){const W=640,H=230,p=36,mn=Math.min(...series)-1500,mxs=Math.max(...series)+1500;
+ const x=i=>p+i*(W-p-10)/(series.length-1),y=v=>H-24-(v-mn)/(mxs-mn)*(H-44);
+ let d='';series.forEach((v,i)=>{d+=(i?` H${x(i)} V${y(v)}`:`M${x(i)} ${y(v)}`)});
+ const area=d+` V${H-24} H${x(0)} Z`;
+ const grid=[5000,10000,15000,20000].map(v=>`<line x1="${p}" x2="${W-10}" y1="${y(v)}" y2="${y(v)}" stroke="#2a2a2f"/><text x="2" y="${y(v)+4}">${v/1000}k</text>`).join('');
+ const dots=series.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="#fff"/>`).join('');
+ document.getElementById('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="100%">${grid}<path d="${area}" fill="#ffffff10"/><path d="${d}" fill="none" stroke="#fff" stroke-width="2"/>${dots}<text x="${p}" y="${H-6}">01/11</text><text x="${W/2}" y="${H-6}">15/11</text><text x="${W-50}" y="${H-6}">30/11</text></svg>`;})();
+const qa={'Quanto gastei com comida?':'Em novembro você gastou **R$ 1.180,50** com Alimentação, cerca de 29% dos gastos do mês. O maior foi o Mercado Central (R$ 186,40).','Quanto posso gastar hoje?':'Pelo seu orçamento, você pode gastar **R$ 103,10** hoje sem estourar a meta do mês.','Tenho alguma assinatura?':'Achei 1 recorrência de lazer: streaming, R$ 39,90 por mês. Quer que eu avise antes da próxima cobrança?'};
+document.getElementById('sugg').innerHTML=Object.keys(qa).map(q=>`<button class="chip">${q}</button>`).join('');
+document.getElementById('sugg').onclick=e=>{const q=e.target.textContent;if(!qa[q])return;const c=document.getElementById('chat');c.insertAdjacentHTML('beforeend',`<div class="msg me">${q}</div>`);setTimeout(()=>{c.insertAdjacentHTML('beforeend',`<div class="msg ai">${qa[q].replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>`);c.scrollTop=c.scrollHeight},350);c.scrollTop=c.scrollHeight};
+render();
+</script>
+</body>
+</html>

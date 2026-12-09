@@ -2,6 +2,8 @@
 
 Personal finance tracker: log expenses by Telegram, Apple Pay or voice, and see the month on a dashboard. Includes an AI assistant that can answer questions about your money and act on it.
 
+**[Live demo](https://sena295.github.io/flow-money/)** with fictitious data.
+
 ![Dashboard](docs/dashboard.png)
 
 > **Credit.** This project is built on top of [Money Flow](https://github.com/guithepc/money-flow) by **guithepc** (Java, Spring Boot, React, PostgreSQL, Telegram bot). The upstream repository has no license file, so this repository is **private** until the author grants permission. Screenshots use demo data.
